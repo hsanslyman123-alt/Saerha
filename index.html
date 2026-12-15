@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Arabic guided pricing calculator: asks about the job, works out a realistic hourly rate, and prices any freelance project with tasks, costs, margin, discount and tax, then makes a client quote.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>سعّرها</title>
+<style>
+:root{--bg:#eef2f1;--sf:#fff;--ink:#14232b;--mut:#5d6f75;--ln:#d3dcda;--ac:#0e6b63;--acx:#fff;--bad:#b3392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1d;--sf:#172428;--ink:#e6eeec;--mut:#8da2a6;--ln:#2a3b40;--bad:#ff8a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1d;--sf:#172428;--ink:#e6eeec;--mut:#8da2a6;--ln:#2a3b40;--bad:#ff8a7a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+input,textarea,select,#outBody{-webkit-user-select:text;user-select:text}
+main{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+.hd{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:24px;margin:6px 0}h2{font-size:18px;margin:0 0 8px}
+.hint{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mut);margin-top:8px}
+input,select,textarea{width:100%;margin-top:2px;padding:10px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px}
+input[type=checkbox]{width:auto;margin:0 0 0 6px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac)}
+button{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:10px 14px;transition:transform .12s;outline:none}
+button:active{transform:scale(.95)}
+button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+button.add{width:100%;border-style:dashed;color:var(--ac);border-color:var(--ac);margin-top:8px}
+button.del{color:var(--bad);padding:4px 10px;font-size:13px}
+.gear{font-size:22px;padding:6px 12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.chip{border-radius:20px;padding:7px 13px;font-size:14px}.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+#prog{display:flex;gap:6px;margin:8px 0}#prog button{flex:1;padding:6px 2px;font-size:11px}#prog button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.live{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin-bottom:12px;display:flex;justify-content:space-between;font-size:14px}
+.row{padding:10px 0;border-top:1px solid var(--ln)}.row:first-child{border-top:0}
+.note{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:6px}.ck{margin:0}
+.sug{background:var(--ac);color:var(--acx);border-radius:12px;padding:12px;margin:12px 0;text-align:center}.sug b{font-size:34px;display:block}.sug .hint{color:inherit;opacity:.85;margin:2px 0 0}
+.res{background:var(--ac);color:var(--acx);text-align:center}.res .big{font-size:44px;font-weight:700;line-height:1.2}.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #fff5;margin-top:10px;padding-top:10px;font-size:13px}.kp b{display:block;font-size:17px}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:6px 0 10px}
+.by{text-align:center;color:var(--mut);font:600 13px system-ui,sans-serif;letter-spacing:.14em;direction:ltr;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 4px;text-align:start;border-top:1px solid var(--ln)}th{font-size:12px;color:var(--mut);border-top:0}tfoot td{font-weight:700}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(28px + env(safe-area-inset-bottom,0px))}.sheet[hidden]{display:none}.sheetin{max-width:720px;margin:0 auto}
+.btns3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+#outBody{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;overflow-x:auto}
+.sws{display:flex;gap:10px;margin:6px 0}.sw{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid var(--ln)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sp{0%,72%{opacity:1}100%{opacity:0;visibility:hidden}}
+#view>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}.sheet:not([hidden]){animation:up .3s cubic-bezier(.2,.8,.2,1)}
+#splash{position:fixed;inset:0;z-index:50;background:var(--ac);color:var(--acx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:sp 2s forwards;pointer-events:none}
+#splash b{font-size:40px}#splash i{font:600 15px system-ui;letter-spacing:.2em;font-style:normal;direction:ltr}
+html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><b>سعّرها</b><i>By Hassan</i></div>
+<main>
+<div class="hd"><h1>سعّرها</h1><button class="gear" data-a="cfg" aria-label="الإعدادات">⚙</button></div>
+<div id="prog"></div>
+<div class="live"><span>السعر الحالي للعميل</span><b class="num" id="lp"></b></div>
+<div id="view"></div>
+<div class="nav"><button data-a="back" id="bk">السابق</button><button class="pri" data-a="next" id="nx">التالي</button></div>
+<p class="by">By Hassan</p>
+</main>
+
+<div class="sheet" id="cfg" hidden><div class="sheetin">
+<div class="g2" style="margin-bottom:12px"><button class="pri" data-a="closeCfg">تم</button><button class="del" data-a="fullReset">إعادة ضبط كاملة</button></div>
+<section><h2>الهوية والكشف</h2>
+<label>اسمك أو اسم الاستوديو<input type="text" data-c="brand"></label>
+<label>رقم التواصل<input type="text" data-c="contact"></label>
+<div class="g2"><label>رمز العملة<input type="text" data-c="cur"></label><label>صلاحية العرض (أيام)<input type="text" inputmode="decimal" data-n="1" data-c="valid"></label></div>
+<label>الشروط أسفل الكشف<textarea rows="3" data-c="terms"></textarea></label>
+<label>تقريب السعر النهائي إلى أقرب<select data-n="1" data-c="round"><option value="0">بدون</option><option value="5">5</option><option value="10">10</option><option value="50">50</option></select></label></section>
+<section><h2>المظهر</h2>
+<label>الوضع<select data-c="theme"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select></label>
+<label>اللون</label><div class="sws" id="sws"></div>
+<label class="ck"><input type="checkbox" data-c="sound">صوت النقر</label><label class="ck"><input type="checkbox" data-c="motion">الحركات</label></section>
+</div></div>
+
+<div class="sheet" id="out" hidden><div class="sheetin">
+<div class="btns3"><button class="pri" data-a="copy" id="cp">نسخ</button><button class="pri" data-a="share">مشاركة</button><button data-a="closeOut">إغلاق</button></div>
+<div id="outBody"></div></div></div>
+
+<script>
+(function(){
+var K='sa3erha1',$=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var num=function(v){var s=String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[\u066B\u060C,]/g,'.'),x=parseFloat(s);return isFinite(x)?x:0};
+var DC={brand:'',contact:'',cur:'$',accent:'#0e6b63',theme:'auto',sound:true,motion:true,round:0,valid:7,terms:'يشمل السعر تعديلين، وأي إضافة تُسعَّر منفصلة.'};
+var STEPS=['المشروع','ساعتك','المهام','التكاليف','التسعير','النتيجة'];
+var MU=[[1,'عادي'],[0.8,'بسيط'],[1.3,'متخصص'],[1.5,'مستعجل']];
+var TP={'تصميم وهوية':['بحث وأفكار','تصميم أولي','تعديلات','تسليم الملفات'],'تصوير ومونتاج':['تخطيط وسكربت','تصوير','مونتاج','تسليم وتعديلات'],'برمجة وتطبيقات':['تحليل المتطلبات','تصميم الواجهة','برمجة','اختبار ونشر'],'كتابة ومحتوى':['بحث','كتابة المسودة','مراجعة وتدقيق','تعديلات'],'تسويق وسوشال':['دراسة وخطة','إنتاج المحتوى','إدارة ومتابعة','تقرير'],'صيانة وأعمال فنية':['معاينة','تنفيذ','تجهيز ومواد','متابعة'],'استشارات وتدريب':['تحضير','جلسات','متابعة','تقرير'],'أخرى':[]};
+function fresh(keep){var o={step:0,name:'',client:'',type:'',inc:0,exp:0,days:5,hpd:6,bill:60,itax:0,rate:0,tasks:[],costs:[],profit:0,risk:0,rush:0,disc:0,tax:0,c:JSON.parse(JSON.stringify(DC))};if(keep){['inc','exp','days','hpd','bill','itax','rate'].forEach(function(k){o[k]=keep[k]});o.c=keep.c}return o}
+var S=fresh();try{var raw=JSON.parse(localStorage.getItem(K));if(raw&&raw.tasks){S=raw;for(var k in DC)if(S.c[k]===undefined)S.c[k]=DC[k]}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var m=function(n){return (S.c.cur||'')+(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})};
+
+function calc(){var bl=num(S.days)*4.33*num(S.hpd)*num(S.bill)/100,need=(num(S.inc)+num(S.exp))/(1-Math.min(num(S.itax),90)/100),sug=bl>0?need/bl:0,rate=num(S.rate)||sug,lab=0,hrs=0,cs=0,L=[];
+S.tasks.forEach(function(t){var h=num(t.h),a=h*(num(t.r)||rate)*(num(t.m)||1);lab+=a;hrs+=h;L.push({n:t.n||'مهمة',a:a,s:t.s!==false,h:h,r:(num(t.r)||rate)*(num(t.m)||1)})});
+S.costs.forEach(function(c){var a=num(c.a);cs+=a;L.push({n:c.n||'تكلفة',a:a,s:c.s!==false,c:1})});
+var base=lab+cs,risk=base*num(S.risk)/100,rush=lab*num(S.rush)/100,pre=base+risk+rush,prof=pre*num(S.profit)/100,gross=pre+prof,disc=gross*num(S.disc)/100,net=gross-disc,st=num(S.c.round);if(st>0)net=Math.round(net/st)*st;var tax=net*num(S.tax)/100;
+return{bl:bl,sug:sug,rate:rate,lab:lab,hrs:hrs,cs:cs,L:L,base:base,risk:risk,rush:rush,prof:prof,gross:gross,disc:disc,net:net,tax:tax,tot:net+tax,eff:hrs>0?(net-cs)/hrs:0}}
+
+function inp(cap,attr,v,n){return '<label>'+cap+'<input type="text" '+(n?'inputmode="decimal" data-n="1" ':'')+attr+' value="'+esc(v)+'"></label>'}
+function v0(){return '<section><h2>عن ماذا هذا المشروع؟</h2>'+inp('اسم المشروع','data-g="name"',S.name)+inp('اسم العميل (اختياري)','data-g="client"',S.client)+'<label>نوع الشغل</label><div class="chips">'+Object.keys(TP).map(function(k){return '<button class="chip'+(S.type===k?' on':'')+'" data-a="type" data-v="'+esc(k)+'">'+k+'</button>'}).join('')+'</div><p class="hint">اختيار النوع يقترح لك مهاماً جاهزة في خطوة المهام، وتقدر تعدّلها أو تكتب مهامك بنفسك.</p></section>'}
+function v1(){return '<section><h2>كم يجب أن تكون ساعتك؟</h2><p class="hint">أجب عن الأسئلة وأحسب لك سعر ساعة واقعي يغطي دخلك ومصاريفك وضريبتك، مع الأخذ بالحسبان أن ليست كل ساعاتك مدفوعة. الأرقام الأولية للأيام والساعات والنسبة مجرد اقتراح، فعدّلها.</p><div class="g2">'+inp('الدخل الصافي الذي تريده شهرياً','data-g="inc"',S.inc,1)+inp('مصاريفك الشهرية في الشغل','data-g="exp"',S.exp,1)+inp('أيام العمل في الأسبوع','data-g="days"',S.days,1)+inp('ساعات العمل في اليوم','data-g="hpd"',S.hpd,1)+inp('الساعات المدفوعة % (الباقي إدارة وتسويق)','data-g="bill"',S.bill,1)+inp('ضريبة أو استقطاع على دخلك %','data-g="itax"',S.itax,1)+'</div><div class="sug"><div>سعر ساعتك الواقعي</div><b class="num" id="sug"></b><div class="hint" id="sugn"></div></div>'+inp('السعر الذي تعتمده لمهامك (فارغ = المقترح)','data-g="rate"',S.rate||'',1)+'<button class="add" data-a="useSug">اعتمد المقترح</button></section>'}
+function trow(t,i){var a='data-l="tasks" data-i="'+i+'" ';return '<div class="row">'+inp('المهمة',a+'data-k="n"',t.n)+'<div class="g3">'+inp('ساعات',a+'data-k="h"',t.h,1)+inp('سعر الساعة',a+'data-k="r"',t.r||'',1)+'<label>الصعوبة<select data-n="1" '+a+'data-k="m">'+MU.map(function(x){return '<option value="'+x[0]+'"'+(num(t.m||1)===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label></div><div class="note"><span>المبلغ: <b class="num" id="ta'+i+'"></b></span><label class="ck"><input type="checkbox" '+a+'data-k="s"'+(t.s===false?'':' checked')+'>يظهر للعميل</label><button class="del" data-a="delT" data-i="'+i+'">حذف</button></div></div>'}
+function v2(){var ch=(TP[S.type]||[]).map(function(n){return '<button class="chip" data-a="addT" data-v="'+esc(n)+'">+ '+n+'</button>'}).join('');return '<section><h2>ما مهام المشروع؟</h2><p class="hint">لكل مهمة ساعاتها وسعر ساعتها (يؤخذ من سعر ساعتك إن تركته فارغاً) ودرجة صعوبتها.</p>'+(ch?'<div class="chips">'+ch+'</div>':'')+(S.tasks.length?S.tasks.map(trow).join(''):'<p class="hint">لا مهام بعد.</p>')+'<button class="add" data-a="addT">إضافة مهمة</button></section>'}
+function crow(c,i){var a='data-l="costs" data-i="'+i+'" ';return '<div class="row"><div class="g2">'+inp('التكلفة (مواد، سفر، اشتراك، مقاول)',a+'data-k="n"',c.n)+inp('المبلغ',a+'data-k="a"',c.a,1)+'</div><div class="note"><label class="ck"><input type="checkbox" '+a+'data-k="s"'+(c.s===false?'':' checked')+'>يظهر للعميل</label><button class="del" data-a="delC" data-i="'+i+'">حذف</button></div></div>'}
+function v3(){return '<section><h2>تكاليف أخرى؟</h2><p class="hint">أي مبالغ تدفعها خارج وقتك: مواد، مواصلات، برامج، مقاولون من الباطن.</p>'+(S.costs.length?S.costs.map(crow).join(''):'<p class="hint">لا تكاليف أخرى.</p>')+'<button class="add" data-a="addC">إضافة تكلفة</button></section>'}
+function v4(){return '<section><h2>التسعير</h2><p class="hint">كلها نسب مئوية فوق التكلفة، وصفر يعني بلا إضافة.</p><div class="g2">'+inp('هامش ربح %','data-g="profit"',S.profit,1)+inp('احتياط مخاطر وتأخير %','data-g="risk"',S.risk,1)+inp('رسم استعجال % على الشغل','data-g="rush"',S.rush,1)+inp('خصم للعميل %','data-g="disc"',S.disc,1)+inp('ضريبة على العميل %','data-g="tax"',S.tax,1)+'</div></section>'}
+function v5(){var T=calc();return '<section class="res"><div class="hint" style="color:inherit">سعر المشروع المستحق</div><div class="big num">'+m(T.tot)+'</div><div class="kp"><div><span>تكلفتك</span><b class="num">'+m(T.base)+'</b></div><div><span>ربحك</span><b class="num">'+m(T.net-T.base)+'</b></div><div><span>ساعتك الفعلية</span><b class="num">'+m(T.eff)+'</b></div></div></section><div class="g2"><button class="pri" data-a="quote">كشف العميل</button><button class="pri" data-a="detail">الكشف التفصيلي</button></div><button class="add" data-a="reset" style="color:var(--bad);border-color:var(--bad)">مشروع جديد</button>'}
+var V=[v0,v1,v2,v3,v4,v5];
+
+function live(){var T=calc();$('#lp').textContent=m(T.tot);var a=$('#sug');if(a){a.textContent=m(T.sug);$('#sugn').textContent=T.bl>0?('ساعات مدفوعة بالشهر: '+Math.round(T.bl)):'أدخل أيام وساعات العمل'}
+S.tasks.forEach(function(t,i){var e=$('#ta'+i);if(e)e.textContent=m(T.L[i].a)})}
+function render(){$('#view').innerHTML=V[S.step]();$('#prog').innerHTML=STEPS.map(function(n,i){return '<button class="'+(i===S.step?'on':'')+'" data-a="go" data-i="'+i+'">'+(i+1)+'<br>'+n+'</button>'}).join('');$('#bk').disabled=S.step===0;$('#nx').style.display=S.step===5?'none':'';live();save()}
+function theme(){var r=document.documentElement,h=String(S.c.accent).replace('#',''),y=.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4),16);r.style.setProperty('--ac',S.c.accent);r.style.setProperty('--acx',y>160?'#111':'#fff');if(S.c.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.c.theme);r.classList.toggle('nomo',S.c.motion===false)}
+function fillCfg(){document.querySelectorAll('[data-c]').forEach(function(e){var v=S.c[e.dataset.c];if(e.type==='checkbox')e.checked=!!v;else e.value=v==null?'':v})}
+
+var AC;function tick(){if(S.c.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime,r=.94+Math.random()*.12,out=AC.createGain();out.gain.value=.5;out.connect(AC.destination);var nb=AC.createBuffer(1,Math.floor(AC.sampleRate*.02),AC.sampleRate),d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);var ns=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();ns.buffer=nb;bp.type='bandpass';bp.frequency.value=2200*r;bp.Q.value=1.2;ng.gain.value=.5;ns.connect(bp);bp.connect(ng);ng.connect(out);ns.start(t);[[430,.55,.11],[930,.4,.07],[1620,.22,.045],[2700,.1,.025]].forEach(function(x){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(x[0]*r,t);o.frequency.exponentialRampToValueAtTime(x[0]*r*.96,t+x[2]);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(x[1],t+.0015);g.gain.exponentialRampToValueAtTime(.0001,t+x[2]);o.connect(g);g.connect(out);o.start(t);o.stop(t+x[2]+.02)})}catch(e){}}
+
+function head(){var d=new Date().toLocaleDateString('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});return (S.c.brand?'<h2>'+esc(S.c.brand)+'</h2>':'')+(S.c.contact?'<p class="hint">'+esc(S.c.contact)+'</p>':'')}
+function quote(){var T=calc(),V=T.L.filter(function(x){return x.s&&x.a>0}),sum=V.reduce(function(a,x){return a+x.a},0),L=sum>0?V.map(function(x){return[x.n,x.a*T.net/sum]}):[['خدمات المشروع',T.net]],c=L.map(function(x){return Math.round(x[1]*100)}),tot=Math.round(T.net*100);if(c.length)c[0]+=tot-c.reduce(function(a,b){return a+b},0);
+var rows=L.map(function(x,i){return '<tr><td>'+esc(x[0])+'</td><td class="num">'+m(c[i]/100)+'</td></tr>'}).join(''),dt=new Date().toLocaleDateString('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+return head()+'<h2>عرض سعر</h2><p>'+(S.name?'المشروع: <b>'+esc(S.name)+'</b><br>':'')+(S.client?'العميل: <b>'+esc(S.client)+'</b><br>':'')+'التاريخ: '+dt+(num(S.c.valid)>0?'<br>صالح لمدة '+num(S.c.valid)+' يوماً':'')+'</p><table><thead><tr><th>البند</th><th>السعر</th></tr></thead><tbody>'+rows+'</tbody><tfoot>'+(T.tax>0?'<tr><td>قبل الضريبة</td><td class="num">'+m(T.net)+'</td></tr><tr><td>ضريبة '+num(S.tax)+'%</td><td class="num">'+m(T.tax)+'</td></tr>':'')+'<tr><td>الإجمالي المستحق</td><td class="num">'+m(T.tot)+'</td></tr></tfoot></table>'+(num(S.disc)>0?'<p>تم تطبيق خصم '+num(S.disc)+'%</p>':'')+(S.c.terms?'<p class="hint">'+esc(S.c.terms).replace(/\n/g,'<br>')+'</p>':'')}
+function detail(){var T=calc(),tr=function(a,b){return '<tr><td>'+a+'</td><td class="num">'+b+'</td></tr>'},rows=T.L.map(function(x){return tr(esc(x.n)+(x.c?'':'<br><span class="hint">'+x.h+' ساعة × '+m(x.r)+'</span>'),m(x.a))}).join('');
+return '<h2>الكشف التفصيلي (لك أنت)</h2><table><tbody>'+rows+tr('<b>التكلفة الأساسية</b>',m(T.base))+tr('احتياط مخاطر',m(T.risk))+tr('رسم استعجال',m(T.rush))+tr('هامش الربح',m(T.prof))+tr('الخصم','-'+m(T.disc))+tr('السعر بعد التقريب',m(T.net))+tr('الضريبة',m(T.tax))+tr('<b>الإجمالي</b>',m(T.tot))+tr('ربحك الصافي',m(T.net-T.base))+tr('ساعتك الفعلية',m(T.eff))+tr('سعر ساعتك المقترح',m(T.sug))+'</tbody></table>'}
+function openOut(h){$('#outBody').innerHTML=h;$('#cp').textContent='نسخ';$('#out').hidden=false;$('#out').scrollTop=0}
+function copyTxt(done){var t=$('#outBody').innerText;try{navigator.clipboard.writeText(t).then(function(){done&&done('تم النسخ')},function(){sel()})}catch(e){sel()}function sel(){var r=document.createRange();r.selectNodeContents($('#outBody'));var s=getSelection();s.removeAllRanges();s.addRange(r);done&&done('حدّد النص وانسخه')}}
+
+function H(e){var t=e.target,d=t.dataset,v=t.type==='checkbox'?t.checked:(d.n?num(t.value):t.value);if(d.g)S[d.g]=v;else if(d.l)S[d.l][+d.i][d.k]=v;else if(d.c){S.c[d.c]=v;theme()}else return;live();save()}
+document.addEventListener('input',H);document.addEventListener('change',H);
+function arm(b,txt,fn){if(!b.dataset.arm){b.dataset.arm=1;b.dataset.old=b.textContent;b.textContent='اضغط مرة أخرى للتأكيد';setTimeout(function(){if(b.dataset.arm){delete b.dataset.arm;b.textContent=b.dataset.old}},3500)}else{delete b.dataset.arm;b.textContent=b.dataset.old;fn()}}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.closest('#cfg,#out,.nav,#view,#prog,.hd'))tick();var a=b.dataset.a,i=+b.dataset.i;if(!a)return;
+if(a==='cfg'){fillCfg();$('#cfg').hidden=false}else if(a==='closeCfg')$('#cfg').hidden=true;
+else if(a==='back'){S.step=Math.max(0,S.step-1);render()}else if(a==='next'){S.step=Math.min(5,S.step+1);render();scrollTo(0,0)}else if(a==='go'){S.step=i;render()}
+else if(a==='type'){S.type=b.dataset.v;render()}
+else if(a==='addT'){S.tasks.push({n:b.dataset.v||'',h:0,r:0,m:1,s:true});render()}else if(a==='delT'){S.tasks.splice(i,1);render()}
+else if(a==='addC'){S.costs.push({n:'',a:0,s:true});render()}else if(a==='delC'){S.costs.splice(i,1);render()}
+else if(a==='useSug'){S.rate=Math.round(calc().sug*100)/100;render()}
+else if(a==='quote')openOut(quote());else if(a==='detail')openOut(detail());else if(a==='closeOut')$('#out').hidden=true;
+else if(a==='copy')copyTxt(function(t){b.textContent=t});
+else if(a==='share'){var tx=$('#outBody').innerText;if(navigator.share)navigator.share({text:tx}).catch(function(){});else copyTxt(function(t){$('#cp').textContent=t})}
+else if(a==='reset')arm(b,'',function(){S=fresh(S);render();scrollTo(0,0)});
+else if(a==='fullReset')arm(b,'',function(){S=fresh();theme();fillCfg();$('#cfg').hidden=true;render()});
+else if(a==='sw'){S.c.accent=b.dataset.col;theme();save()}});
+$('#sws').innerHTML=['#0e6b63','#1f5fbf','#7a1f3d','#c2410c','#5b3fa8','#222222'].map(function(c){return '<button class="sw" data-a="sw" data-col="'+c+'" style="background:'+c+'" aria-label="لون"></button>'}).join('');
+theme();render();
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
+</body>
+</html>
